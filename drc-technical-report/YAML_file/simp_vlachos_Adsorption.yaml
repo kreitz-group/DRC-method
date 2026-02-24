@@ -1,0 +1,497 @@
+description: |-
+  ************** RENAME THIS FILE TO surf.inp IF USED WITH CHEMKIN **************
+  Surface species
+  ==============================================================================
+  Format is Label_Pt/number of sites occupied/
+
+generator: ck2yaml
+input-files: [gas_simp.inp, surface_simp.inp, thermo_simp.dat]
+cantera-version: 3.1.0
+date: Tue, 08 Jul 2025 14:51:34 -0400
+
+units: {length: cm, time: s, quantity: mol, activation-energy: kcal/mol}
+
+phases:
+- name: gas
+  thermo: ideal-gas
+  elements: [C, H, O, He]
+  species: [CH3CH2OH, CH3CHO, CH4, CO, CO2, He, H2O, H2, CH3CH3]
+  state: {T: 300.0, P: 1 atm}
+- name: SURFACE
+  thermo: coverage-dependent-surface
+  adjacent-phases: [gas]
+  elements: [C, H, O, He, Pt]
+  species: [CH3CH2OHX, CH3XCHOH, CH3XCOH, CH3CHOX, CH3XCO, XCH2XCO,
+    XCHXCO, XCO, XCH3, XCH2, XCH, H2OX, XOH, XH, CO2X,
+    OXCOH, Pt, XO, XOCH2CH3, XCH2XCOH, XCCH3, XCHCH3, XCH2CH3,
+    XCH2XC,XCH2XCH,XCH2XCH2] 
+  site-density: 2.49081e-09
+  Motz-Wise: false
+  kinetics: surface
+  state: {T: 300.0, P: 1 atm}
+
+species:
+- name: CH3CH2OH
+  composition: {C: 2, H: 6, O: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [4.8586957, -3.7401726e-03, 6.9555378e-05, -8.8654796e-08, 
+        3.5168835e-11, -2.9996132e+04, 4.8018545]
+    - [6.5624365, 0.015204222, -5.3896795e-06, 8.6225011e-10, 
+        -5.1289787e-14, -3.1525621e+04, -9.4730202]
+- name: CH3CHO
+  composition: {C: 2, H: 4, O: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [4.7294595, -3.1932858e-03, 4.7534921e-05, -5.7458611e-08, 
+        2.1931112e-11, -2.1572878e+04, 4.1030159]
+    - [5.4041108, 0.011723059, -4.2263137e-06, 6.8372451e-10, 
+        -4.0984863e-14, -2.2593122e+04, -3.4807917]
+- name: CH4
+  composition: {C: 1, H: 4}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [5.00701913, -0.0126484158, 4.66821073e-05, -4.59210565e-08, 
+        1.57633618e-11, -1.02223522e+04, -4.04227377]
+    - [1.68377091, 0.0100130251, -3.31267639e-06, 5.30233546e-10, 
+        -3.1337243e-14, -1.00187792e+04, 9.71477402]
+- name: CO
+  composition: {C: 1, O: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [3.59508377, -7.21196937e-04, 1.28238234e-06, 6.52429293e-10, 
+        -8.21714806e-13, -1.43448968e+04, 3.44355598]
+    - [3.03397274, 1.37328118e-03, -4.96445087e-07, 8.10281447e-11, 
+        -4.85331749e-15, -1.42586044e+04, 6.10076092]
+- name: CO2
+  composition: {C: 1, O: 2}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [2.20664321, 0.0100970086, -9.96338809e-06, 5.47155623e-09, 
+        -1.27733965e-12, -4.83529864e+04, 10.5261943]
+    - [4.6353747, 2.74559459e-03, -9.98282389e-07, 1.61013606e-10, 
+        -9.22018642e-15, -4.90203677e+04, -1.9288763]
+- name: H2
+  composition: {H: 2}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [2.37694204, 7.73916922e-03, -1.88735073e-05, 1.95517114e-08, 
+        -7.17095663e-12, -921.173081, 0.547184736]
+    - [2.90207649, 8.68992581e-04, -1.6586443e-07, 1.90851899e-11, 
+        -9.31121789e-16, -797.948726, -0.84559132]
+- name: He
+  composition: {He: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [2.49976293, 1.01013432e-06, -8.24578465e-10, -6.85983306e-13, 
+        7.24751856e-16, -745.340917, 0.929800315]
+    - [2.49985609, 2.19365392e-07, -1.07525085e-10, 2.07198041e-14, 
+        -1.39358612e-18, -745.309155, 0.929535014]
+- name: H2O
+  composition: {H: 2, O: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [4.20147551, -2.05583546e-03, 6.56547207e-06, -5.5290696e-09, 
+        1.78282605e-12, -3.02950066e+04, -0.860610906]
+    - [2.73117512, 2.95136995e-03, -8.35359785e-07, 1.26088593e-10, 
+        -8.40531676e-15, -2.99169082e+04, 6.55183]
+- name: CH3CH3
+  composition: {C: 2, H: 6}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [4.14633324, -4.42384448e-03, 5.70675847e-05, -6.76419283e-08, 
+        2.57224127e-11, -1.15145444e+04, 3.2663585]
+    - [3.97869303, 0.0154586738, -5.37526584e-06, 8.59586664e-10, 
+        -5.11297726e-14, -1.24445501e+04, -0.627169623]
+- name: CH3CH2OHX
+  composition: {C: 2, H: 6, O: 1, Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [2.44141448E+00, 2.01418594E-02, 1.00444468E-05, -2.46324613E-08, 1.06436541E-11, -3.27130654E+04, -2.16252668E+00]
+    - [1.85992731E+01, -1.79442263E-02, 3.18809444E-05, -1.69157865E-08, 3.01870885E-12, -3.75108933E+04, -8.72752115E+01]
+  sites: 1.0
+- name: CH3XCHOH
+  composition: {C: 2, H: 5, O: 1, Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [-9.38107933E-02, 3.25418722E-02, -1.95081103E-05, 1.90337825E-09, 2.01784986E-12, -3.55586157E+04, 5.47744918E+00]
+    - [1.68236236E+01, -1.50326144E-02, 2.67326914E-05, -1.41983683E-08, 2.53584697E-12, -4.01805701E+04, -8.16922122E+01]
+  sites: 1.0
+- name: CH3XCOH
+  composition: {C: 2, H: 4, O: 1, Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [-2.64778469E-01, 3.03517934E-02, -2.04738090E-05, 4.47036854E-09, 8.49815629E-13, -3.51093752E+04, 6.53321187E+00]
+    - [1.48989127E+01, -1.28910932E-02, 2.29999093E-05, -1.22748339E-08, 2.20049525E-12, -3.92266978E+04, -7.14637640E+01]
+  sites: 1.0
+- name: CH3CHOX
+  composition: {C: 2, H: 4, O: 1, Pt: 2}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [2.76865084E+00, 1.54209104E-02, 5.76786714E-06, -1.58270361E-08, 6.75180661E-12, -3.01305855E+04, -5.05937728E+00]
+    - [1.48477527E+01, -1.33581998E-02, 2.38689345E-05, -1.27693421E-08, 2.29305351E-12, -3.37264943E+04, -6.86748237E+01]
+  sites: 2.0
+- name: CH3XCO
+  composition: {C: 2, H: 3, O: 1, Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [1.23038196E+00, 2.13641976E-02, -1.09879640E-05, -4.08547602E-10, 1.72792350E-12, -3.59991407E+04, 4.12464104E-01]
+    - [1.28961184E+01, -1.06029422E-02, 1.89557781E-05, -1.01458928E-08, 1.82292995E-12, -3.92472196E+04, -5.99542894E+01]
+  sites: 1.0
+  coverage-dependencies:
+    XCO: {model: linear,
+                units: {energy: kcal, quantity: mol},
+                enthalpy: 15, 
+            }
+- name: XCH2XCO
+  composition: {C: 2, H: 2, O: 1, Pt: 2}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [-1.28627923E+00, 3.79004451E-02, -4.80007667E-05, 3.24282872E-08, -8.93198215E-12, -3.08611683E+04, 3.65297414E+00]
+    - [1.20793105E+01, -7.80087610E-03, 1.40186776E-05, -7.55110382E-09, 1.36369609E-12, -3.41135334E+04, -6.32291056E+01]
+  sites: 2.0
+- name: XCHXCO
+  composition: {C: 2, H: 1, O: 1, Pt: 2}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [-1.37761741E+00, 3.72566152E-02, -5.30168737E-05, 3.85555137E-08, -1.11934671E-11, -2.69874683E+04, 3.96230781E+00]
+    - [1.01988437E+01, -5.11716503E-03, 9.26393240E-06, -5.03839741E-09, 9.16957054E-13, -2.96609151E+04, -5.32679779E+01]
+  sites: 2.0
+- name: XCO
+  composition: {C: 1, O: 1, Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [1.42894860E+00, 1.40374567E-02, -2.21178962E-05, 1.78659585E-08, -5.71478764E-12, -3.45739906E+04, -7.78264879E+00]
+    - [5.48656501E+00, -1.68118808E-03, 3.09030582E-06, -1.71186765E-09, 3.15864799E-13, -3.54866926E+04, -2.76788473E+01]
+  sites: 1.0
+  coverage-dependencies:
+    XCO: {model: linear,
+                units: {energy: kcal, quantity: mol},
+                enthalpy: 15, 
+            }
+- name: XCH3
+  composition: {C: 1, H: 3, Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [-4.44568356E-02, 1.94367746E-02, -1.91028791E-05, 1.11269376E-08, -2.73735967E-12, -6.39317943E+03, -1.73367126E-01]
+    - [8.65704538E+00, -7.90307797E-03, 1.40100440E-05, -7.40016084E-09, 1.31516593E-12, -8.64112693E+03, -4.43352559E+01]
+  sites: 1.0
+- name: XCH2
+  composition: {C: 1, H: 2, Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [-2.23007048E+00, 2.92223049E-02, -4.33155010E-05, 3.31428200E-08, -9.96471193E-12, -2.27397750E+02, 8.30174534E+00]
+    - [6.83460422E+00, -5.14926992E-03, 9.15491693E-06, -4.84917677E-09, 8.63767046E-13, -2.26412094E+03, -3.62215641E+01]
+  sites: 1.0
+- name: XCH
+  composition: {C: 1, H: 1, Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [-2.66805315E+00, 2.90693605E-02, -4.82653639E-05, 3.87589263E-08, -1.19749387E-11, -2.92329726E+03, 9.72942750E+00]
+    - [4.90430045E+00, -2.63865300E-03, 4.71729538E-06, -2.51267121E-09, 4.49659480E-13, -4.46955078E+03, -2.67108045E+01]
+  sites: 1.0
+  coverage-dependencies:
+    XCCH3: {model: linear,
+                units: {energy: kcal, quantity: mol},
+                enthalpy: 15, 
+            }
+    XCH: {model: linear,
+                units: {energy: kcal, quantity: mol},
+                enthalpy: 15, 
+            }
+
+- name: H2OX
+  composition: {H: 2, O: 1, Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [2.72971301E+00, 8.71052014E-03, -1.29131852E-05, 1.07295002E-08, -3.39433408E-12, -3.26126995E+04, -6.04479121E+00]
+    - [5.85496913E+00, -3.28848295E-03, 5.56991408E-06, -2.73008492E-09, 4.55898701E-13, -3.33046375E+04, -2.13518721E+01]
+  sites: 1.0
+- name: XOH
+  composition: {H: 1, O: 1, Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [1.42359672E+00, 1.57830474E-02, -2.91659354E-05, 2.50432534E-08, -8.04088181E-12, -1.89993027E+04, -3.15229760E+00]
+    - [5.03574304E+00, -1.34421819E-03, 2.25915579E-06, -1.08547563E-09, 1.77875368E-13, -1.96344158E+04, -2.00345134E+01]
+  sites: 1.0
+- name: XH
+  composition: {H: 1, Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [-2.07570297E+00, 1.73580907E-02, -2.60920836E-05, 1.89282272E-08, -5.38835471E-12, -3.16618927E+03, 8.15362307E+00]
+    - [2.72248624E+00, -1.06817882E-03, 1.98654483E-06, -1.12048772E-09, 2.09812151E-13, -4.21824115E+03, -1.53207752E+01]
+  sites: 1.0
+  coverage-dependencies:
+    XH: {model: linear,
+                units: {energy: kcal, quantity: mol},
+                enthalpy: 3, 
+            }
+- name: CO2X
+  composition: {C: 1, O: 2, Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [2.00959667E+00, 1.33597621E-02, -1.62303952E-05, 1.10029588E-08, -3.14484725E-12, -5.75231240E+04, -2.59292916E+00]
+    - [6.98298696E+00, -3.09871923E-03, 5.62883402E-06, -3.07847593E-09, 5.62449327E-13, -5.87747840E+04, -2.76520381E+01]
+  sites: 1.0
+- name: OXCOH
+  composition: {C: 1, H: 1, O: 2, Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [3.59048977E-01, 2.50172648E-02, -3.09587601E-05, 2.00287018E-08, -5.26519795E-12, -5.77370888E+04, 3.52736392E+00]
+    - [9.16266415E+00, -4.70148464E-03, 8.43557889E-06, -4.53367403E-09, 8.17973146E-13, -5.98888159E+04, -4.05976095E+01]
+  sites: 1.0
+- name: Pt
+  composition: {Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [0, 0, 0, 0, 0, 0, 0]
+    - [0, 0, 0, 0, 0, 0, 0]
+  sites: 1.0
+- name: XO
+  composition: {O: 1, Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [-2.94477132E-01, 1.44162684E-02, -2.61322747E-05, 2.19005961E-08, -6.98019496E-12, -1.64619233E+04, -1.99439064E-01]
+    - [2.90244657E+00, -3.38583989E-04, 6.43372139E-07, -3.66326445E-10, 6.90093529E-14, -1.70497467E+04, -1.52559703E+01]
+  sites: 1.0
+- name: XOCH2CH3
+  composition: {C: 2, H: 5, O: 1, Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [4.61065136E-01, 2.53309376E-02, -2.95244248E-06, -1.26601995E-08, 6.61141267E-12, -2.62816274E+04, 3.45862606E+00]
+    - [1.67501868E+01, -1.61554520E-02, 2.88603234E-05, -1.54358324E-08, 2.77154766E-12, -3.09699283E+04, -8.15974560E+01]
+  sites: 1.0
+- name: XCH2XCOH
+  composition: {C: 2, H: 3, O: 1, Pt: 2}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [-2.37007683E+00, 4.52879401E-02, -5.44419809E-05, 3.43225752E-08, -8.71185372E-12, -2.87454588E+04, 8.33694239E+00]
+    - [1.40545483E+01, -9.76946048E-03, 1.74383596E-05, -9.30557501E-09, 1.66873134E-12, -3.27705766E+04, -7.40555479E+01]
+  sites: 2.0
+- name: XCCH3
+  composition: {C: 2, H: 3, Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [4.98830095E-01, 2.20312190E-02, -1.63022200E-05, 5.40142292E-09, -2.95003844E-13, -1.13309117E+04, -3.41221782E-01]
+    - [1.13080936E+01, -9.36316086E-03, 1.67090283E-05, -8.91840626E-09, 1.59869345E-12, -1.42455168E+04, -5.58203608E+01]
+  sites: 1.0
+  coverage-dependencies:
+    XCCH3: {model: linear,
+                units: {energy: kcal, quantity: mol},
+                enthalpy: 15, 
+            }
+    XCH: {model: linear,
+                units: {energy: kcal, quantity: mol},
+                enthalpy: 15, 
+            }
+- name: XCH2CH3
+  composition: {C: 2, H: 5,  Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [1.18932051E-01, 2.54181066E-02, -9.60813723E-06, -4.29518493E-09, 3.46436192E-12, -1.06984644E+04, -7.38047746E-01]
+    - [1.50607692E+01, -1.48576315E-02, 2.64630733E-05, -1.40881113E-08, 2.51997868E-12, -1.48890611E+04, -7.82120646E+01]
+  sites: 1.0
+- name: XCHCH3
+  composition: {C: 2, H: 4, Pt: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [-1.02964960E+00, 3.05643883E-02, -2.57333995E-05, 1.12938146E-08, -1.82180533E-12, -5.65243736E+03, 2.66179490E+00]
+    - [1.32389593E+01, -1.20662598E-02, 2.15309444E-05, -1.14893163E-08, 2.05902093E-12, -9.44088601E+03, -7.02796171E+01]
+  sites: 1.0
+- name: XCH2XCH2
+  composition: {C: 2, H: 4, Pt: 2}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [-2.67192718E+00, 3.80645354E-02, -3.82436403E-05, 2.04023331E-08, -4.28927889E-12, -8.54562263E+03, 1.05041105E+01]
+    - [1.32290225E+01, -1.18706979E-02, 2.11522050E-05, -1.12641797E-08, 2.01567233E-12, -1.26219328E+04, -7.01191816E+01]
+  sites: 2.0
+- name: XCH2XCH
+  composition: {C: 2, H: 3, Pt: 2}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [-4.49842228E+00, 4.74505594E-02, -6.33178514E-05, 4.41445522E-08, -1.23100632E-11, -2.73288166E+03, 1.69502361E+01]
+    - [1.14364641E+01, -9.00413820E-03, 1.60928250E-05, -8.59948836E-09, 1.54311218E-12, -6.49526967E+03, -6.22566473E+01]
+  sites: 2.0
+- name: XCH2XC
+  composition: {C: 2, H: 2, Pt: 2}
+  thermo:
+    model: NASA7
+    temperature-ranges: [298.0, 1000.0, 2000.0]
+    data:
+    - [-1.79816009E+00, 3.26996512E-02, -4.25662670E-05, 2.91542684E-08, -8.03586424E-12, -2.42308242E+03, 5.84809158E+00]
+    - [9.43021869E+00, -6.45955864E-03, 1.15448821E-05, -6.16904878E-09, 1.10713479E-12, -5.10667653E+03, -5.01224767E+01]
+  sites: 2.0
+
+
+reactions:
+- equation: CH3CH2OH + Pt <=> CH3CH2OHX  # Reaction 1
+  sticking-coefficient: {A: 0.5, b: 0.0, Ea: 0.0}
+- equation: CH3CHO + Pt + Pt <=> CH3CHOX  # Reaction 2
+  sticking-coefficient: {A: 0.5, b: 0.0, Ea: 0.0}
+- equation: CO + Pt <=> XCO  # Reaction 3
+  sticking-coefficient: {A: 0.5, b: 0.0, Ea: 0.0}
+- equation: CO2 + Pt <=> CO2X  # Reaction 4
+  sticking-coefficient: {A: 0.5, b: 0.0, Ea: 0.0}
+- equation: H2O + Pt <=> H2OX  # Reaction 5
+  sticking-coefficient: {A: 0.5, b: 0.0, Ea: 0.0}
+- equation: CH4 + Pt + Pt <=> XCH3 + XH  # Reaction 6
+  sticking-coefficient: {A: 0.5, b: 0.0, Ea: 14.69}
+- equation: H2 + Pt + Pt <=> 2 XH               # Reaction 9
+  sticking-coefficient: {A: 0.5, b: 0.0, Ea: 0.0}
+- equation: CH3CH3 + Pt + Pt <=> XCH2CH3 + XH  # Reaction 3
+  sticking-coefficient: {A: 0.5, b: 0.0, Ea: 12.39}
+
+- equation: CH3CH2OHX + Pt <=> XOCH2CH3 + XH      # Reaction 68
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 18.63}
+- equation: XOCH2CH3 + Pt + Pt <=> CH3CHOX + XH   # Reaction 22
+  rate-constant: {A: 3.36e+27, b: 1.0, Ea: 0.0}
+
+- equation: CH3CH2OHX + Pt <=> CH3XCHOH + XH  # Reaction 7
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 16.52}  
+- equation: CH3XCHOH + Pt <=> CH3XCOH + XH     # Reaction 8
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 12.52}
+- equation: CH3XCHOH + Pt + Pt <=> CH3CHOX + XH # Reaction 14
+  rate-constant: {A: 3.36e+27, b: 1.0, Ea: 15.4}
+
+- equation: CH3XCOH + Pt <=> CH3XCO + XH  # Reaction 15
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 4.22}
+- equation: CH3CHOX <=> CH3XCO + XH            # Reaction 9
+  rate-constant: {A: 2.08e+10, b: 1.0, Ea: 3.31}
+  
+- equation: CH3XCOH + Pt + Pt <=> XCH2XCOH + XH    # Reaction 38
+  rate-constant: {A: 3.36e+27, b: 1.0, Ea: 18.01}
+- equation: XCH2XCOH + Pt <=> XCH2XCO + XH           # Reaction 73
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 12.03}
+  
+- equation: CH3XCO + Pt + Pt <=> XCH2XCO + XH   # Reaction 10
+  rate-constant: {A: 3.36e+27, b: 1.0, Ea: 22.52}
+- equation: CH3XCO + Pt <=> XCH3 + XCO  # Reaction 98
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 30.74}
+
+  
+- equation: XCH2XCO + Pt <=> XCHXCO + XH  # Reaction 11
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 18.15}
+- equation: XCHXCO <=> XCH + XCO         # Reaction 104
+  rate-constant: {A: 2.08e+10, b: 1.0, Ea: 21.71}
+
+- equation: CH3XCOH + Pt <=> XCCH3 + XOH  # Reaction 119
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 27.29}
+- equation: XCHCH3 + Pt <=> XCCH3 + XH            # Reaction 55
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 6.45}
+- equation: XCH2CH3 + Pt <=> XCHCH3 + XH          # Reaction 54
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 20.31}
+
+- equation: XCHCH3 + Pt + Pt <=> XCH2XCH + XH      # Reaction 60
+  rate-constant: {A: 3.36e+27, b: 1.0, Ea: 16.46}
+- equation: XCCH3 + Pt + Pt <=> XCH2XC + XH        # Reaction 61
+  rate-constant: {A: 3.36e+27, b: 1.0, Ea: 30.77}
+- equation: XCH2CH3 + Pt + Pt <=> XCH2XCH2 + XH    # Reaction 59
+  rate-constant: {A: 3.36e+27, b: 1.0, Ea: 18.68}
+- equation: XCH2XCH2 + Pt <=> XCH2XCH + XH          # Reaction 56
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 19.36}
+- equation: XCH2XCH + Pt <=> XCH2XC + XH            # Reaction 57
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 16.11}
+
+- equation: XCH3 + Pt <=> XCH2 + XH  # Reaction 12
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 19.34}
+- equation: XCH2 + Pt <=> XCH + XH  # Reaction 13
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 3.84}
+
+- equation: H2OX + Pt <=> XOH + XH        # Reaction 16
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 15.91}
+
+- equation: XOH + Pt <=> XO + XH       # Reaction 150
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 18.72}
+- equation: 2 XOH <=> H2OX + XO        # Reaction 151
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 1.49}
+
+- equation: XCO + XO  <=> CO2X + Pt  # Reaction 152
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 31.29}  
+- equation: XCO + XOH  <=> OXCOH + Pt  # Reaction 153
+  rate-constant: {A: 8.37e+21, b: 1.0, Ea: 10.49}
+  note: |
+    Was 8.37E+18   
+  
+- equation: OXCOH + Pt <=> CO2X + XH   # Reaction 155
+  rate-constant: {A: 8.37e+21, b: 1.0, Ea: 15.22}
+  note: |
+    Was 8.37E+18
+- equation: OXCOH + XO <=> CO2X + XOH  # Reaction 156
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 4.74}
+- equation: OXCOH + XOH <=> CO2X + H2OX  # Reaction 157
+  rate-constant: {A: 8.37e+18, b: 1.0, Ea: 1.28}
+
+
+
+
+
+
+
