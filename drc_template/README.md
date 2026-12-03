@@ -44,7 +44,7 @@ Here, $r$ is the net production rate of a chosen gas species (the *target*).
 
    | key | meaning |
    |---|---|
-   | `mechanism` | path to the YAML file (relative to `kdrc.py`, or absolute) |
+   | `mechanism` | path to the YAML file (relative to the script, or absolute); the example is in `mechanism/` |
    | `gas_phase`, `surface_phase` | phase names from the `phases:` section of the YAML file |
    | `vacant_site` | name of the empty-site species (e.g. `Pt`, `Ni`, `X`); the solver starts from a bare surface |
    | `temperatures` | list of temperatures in **K** |
