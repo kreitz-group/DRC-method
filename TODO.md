@@ -5,16 +5,17 @@ scratchpad; `drc_template/kdrc.py` reproduces the corrected KDRC values.
 
 ## A. Results that are wrong and must be redone
 
-- [ ] **TDRC denominator bug (all TDRC results).** Both `TDRC_Covg_SS.ipynb` and `TDRC_reactor_sim_SS.ipynb` compute
+- [x] **TDRC denominator bug (all TDRC results).** Fixed in `drc_template/tdrc.py`; the old notebooks and TDRC CSVs
+      were deleted (December 2026). Both old notebooks (`TDRC_Covg_SS.ipynb`, `TDRC_reactor_sim_SS.ipynb`) computed
       `-(surf.standard_gibbs_RT[index] - G[index])` with the numerator at the *perturbed* coverages and `G` at the
       *base* coverages. With `coverage-dependent-surface` thermo, `standard_gibbs_RT` depends on coverage, so this is
       wrong for every species with a coverage dependency (XCH, XCO, CH3XCO, XH, XCCH3).
       - Effect at α = 0.001 kJ/mol: XCH at 673 K (H2) is −1.908 but should be −1.055; at 473 K (EtOH) −1.78 → −0.69; at 873 K (H2) −2.55 → −1.92.
       - Other species agree to within 1e-4.
       - Fix: divide by the imposed shift `dH*1000/(R*T)` (i.e. Δ/RT).
-- [ ] Regenerate all TDRC CSVs and Figs. 7 and 8 (`TDRC_vs_Ncstr_sim_SS.png`, `TDRC_sim_SS_varying_a.png`,
-      `TDRC_covg_SS_varying_a.png`). Then redo the TDRC-vs-coverage discussion.
-- [ ] Decide whether to keep the CSTR-based TDRC figures at all (see B).
+- [ ] Regenerate the TDRC figures (Figs. 7 and 8) with `drc_template/tdrc.py`, then redo the TDRC-vs-coverage discussion.
+      The CSTR-based TDRC figure (`TDRC_vs_Ncstr_sim_SS.png`) is dropped: its data had the denominator bug, and the
+      KDRC CSTR figure already makes the point about the CSTR approach.
 
 ## B. Report: reframe the main argument
 
@@ -60,15 +61,15 @@ scratchpad; `drc_template/kdrc.py` reproduces the corrected KDRC values.
       - The CSV is written after the α loop, so only the last α is saved.
       - The α list doesn't match the files on disk.
       - So the committed notebook did not produce the committed data. Fix it, or document how the data were generated.
-- [ ] Fixed-composition notebooks: remove the unused reactor network (`IdealGasMoleReactor`, `syncState`, `reinitialize`).
-- [ ] TDRC: replace the rebuilt `InterfaceArrheniusRate` (which would drop sticking or coverage-dependent kinetics in
-      other mechanisms) and the hard-coded `NasaPoly2(298, 2000, ...)`. Use `set_multiplier(exp(-nu*Δ/RT), i)` on
-      reactions that consume the species, plus the species' own temperature limits.
+      - This notebook and its data are kept only for the CSTR figure (`drc-technical-report/`), which shows the problems
+        with the CSTR approach. Regenerate the data with a fixed notebook before the figure goes into the report.
+- [x] Fixed-composition and TDRC notebooks: replaced by `drc_template/kdrc.py` and `drc_template/tdrc.py`; deleted.
 - [ ] Conversion notebook: compute conversion from molar flows, not mole fractions (the mole number changes during reforming).
-- [ ] Switch all DRC calculations to central differences with a converged steady state (repeated `advance_coverages_to_steady_state()`) (as in `drc_template/kdrc.py`).
+- [x] Switch all DRC calculations to central differences with a converged steady state (repeated
+      `advance_coverages_to_steady_state()`): done in `drc_template/`.
 - [ ] Pin the environment (Cantera 3.1 or 4.x) in the README; add a `requirements`/`environment.yml`.
 - [ ] Move the Overleaf folder `6932e5922dc9e559077bf3e9/` (with its own `.git`) to a submodule or a clearly named
-      folder, and fix the folder typo `perturbation_percentatge`.
+      folder. For now it is in `.gitignore`.
 
 ## E. Later
 

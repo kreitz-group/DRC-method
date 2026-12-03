@@ -46,7 +46,7 @@ import pandas as pd
 # =============================================================================
 CONFIG = {
     # Mechanism file and the names of the phases inside it
-    "mechanism": "../drc-technical-report/YAML_file/simp_vlachos_Adsorption.yaml",
+    "mechanism": "mechanism/simp_vlachos_Adsorption.yaml",
     "gas_phase": "gas",
     "surface_phase": "SURFACE",
     # Name of the empty-site species (the steady-state solver starts from a bare
